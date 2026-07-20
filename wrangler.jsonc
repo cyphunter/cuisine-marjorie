@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cuisine-marjorie",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+
+  "observability": {
+    "enabled": true
+  },
+
+  // ─── Showcase pur (cuisine à partager) ───────────────────────────────
+  // Pas de D1 / R2 / KV : aucune donnée persistée, médias bundlés dans
+  // public/. Le formulaire de contact passe par une Server Action + Resend
+  // (clé en secret). La réservation en ligne reste sur la boutique du site
+  // principal (marjorievanrobays.be). Si un besoin DB apparaît, réintroduire
+  // le binding D1 partagé "freelance-shared" + préfixe SITE_ID (CLAUDE.md §2).
+
+  // ─── Variables d'environnement publiques ─────────────────────────────
+  "vars": {
+    // ⚠️ Domaine à confirmer avec la cliente avant mise en ligne.
+    "NEXT_PUBLIC_SITE_URL": "https://cuisine.marjorievanrobays.be",
+    "SITE_ID": "cuisinemarjorie"
+  }
+
+  // ─── Secrets (NE PAS METTRE EN CLAIR ICI) ────────────────────────────
+  // wrangler secret put RESEND_API_KEY
+  // wrangler secret put RESEND_FROM_EMAIL     (ex: contact@marjorievanrobays.be)
+  // (optionnel) wrangler secret put CONTACT_RECIPIENT_EMAIL
+}

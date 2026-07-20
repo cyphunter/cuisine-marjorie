@@ -1,0 +1,809 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Couleurs ─────────────────────────────────────────────────
+     « La cuisine à partager de Marjorie » — ateliers culinaires, Jambes.
+     Direction artistique « Olive & Miel » : crème avoine chaleureuse,
+     VERT OLIVE profond (écho direct aux murs olive et au bois de
+     l'espace réel), PAPRIKA (#bc5a32) comme accent chaud appétissant,
+     MIEL doré en rappel discret (ornements, liseré photo, images OG).
+
+     ⚠️ Les noms de tokens sont conservés depuis la base pour la robustesse
+     du design-system, mais leurs VALEURS portent la nouvelle charte :
+       • `brown-*`  = PAPRIKA (accent chaud fonctionnel)
+       • `noir-*`   = VERT OLIVE profond (sections sombres, texte fort)
+       • `gold-*`   = MIEL doré (ornements / rappel)
+       • `stone-*`  = gris-olive (texte secondaire sur fond clair)
+  */
+
+  /* Vert olive profond (« noir » du site) */
+  --color-noir-950: #131a0f;
+  --color-noir-900: #1a2315;
+  --color-noir-800: #25301d;
+  --color-noir-700: #324128;
+  --color-noir-600: #415436;
+  --color-noir-500: #556a47;
+
+  /* Gris-olive — texte secondaire, filets, bordures (fond clair) */
+  --color-stone-700: #3f4636;
+  --color-stone-600: #4d5544;
+  --color-stone-500: #616a55;
+  --color-stone-400: #868f78;
+  --color-stone-300: #aab29b;
+
+  /* Crème avoine pour texte sur fond sombre */
+  --color-cream-300: #e8dcc0;
+  --color-cream-200: #f0e7d2;
+  --color-cream-100: #f6efdf;
+
+  /* Fonds clairs — crème & avoine */
+  --color-paper: #f7f2e7;
+  --color-bone: #ede4d0;
+  --color-ivory: #fdfbf5;
+
+  /* Paprika « cuisine » (#bc5a32) — ACCENT PRINCIPAL.
+     brown-700/800 = assez sombres pour passer WCAG AA (4.5:1) en texte
+     sur fond clair (paper). brown-300 = clair, pour fond sombre. */
+  --color-brown-200: #f4ddd0;
+  --color-brown-300: #e7b49b;
+  --color-brown-400: #d68f6b;
+  --color-brown-500: #bc5a32;
+  --color-brown-600: #a54a26;
+  --color-brown-700: #87381a;
+  --color-brown-800: #652a14;
+
+  /* Miel doré — RAPPEL / ornements (liseré photo, images OG). */
+  --color-gold-300: #ecd7a2;
+  --color-gold-400: #dfbc72;
+  --color-gold-500: #cd9f48;
+  --color-gold-600: #a87e33;
+  --color-gold-700: #7c5c25;
+  --color-gold-800: #5a431c;
+
+  --color-wine-700: #7a3a2e;
+
+  --color-ink: #262e1e;
+  --color-muted: #616a55;
+  --color-error: #b23b3b;
+  --color-success: #3f7a4b;
+
+  --color-brand: #1a2315;
+  --color-brand-accent: #bc5a32;
+
+  /* ─── Typographies (chargées via next/font dans layout.tsx) ── */
+  --font-body: var(--font-figtree), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-script: var(--font-caveat), "Segoe Script", cursive;
+
+  /* ─── Radius ────────────────────────────────────────────────────
+     Design chaleureux : arrondis doux (assiettes, planches, bols),
+     plus généreux que la base éditoriale. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* ─── Easings ───────────────────────────────────────────────── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  /* Distribution des cartes du hero : lancer franc + petit rebond de pose. */
+  --ease-deal: cubic-bezier(0.2, 0.86, 0.24, 1.07);
+
+  /* ─── Container width ───────────────────────────────────────── */
+  --container-prose: 64ch;
+}
+
+/* ─── Reset & base ─────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    font-weight: 400;
+    text-wrap: pretty;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brown-600);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background-color: var(--color-brown-500);
+    color: var(--color-ivory);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ─── Typographie fluide ──────────────────────────────────────── */
+.fluid-display {
+  font-size: clamp(2.7rem, 6.8vw + 1rem, 6.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+}
+.fluid-h1 {
+  font-size: clamp(2.3rem, 4.8vw + 1rem, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.018em;
+}
+.fluid-h2 {
+  font-size: clamp(1.9rem, 3.2vw + 0.5rem, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.fluid-h3 {
+  font-size: clamp(1.4rem, 2.1vw + 0.5rem, 2.1rem);
+  line-height: 1.16;
+}
+.fluid-lead {
+  font-size: clamp(1.0625rem, 0.4vw + 1rem, 1.3rem);
+  line-height: 1.62;
+}
+
+/* ─── Eyebrow (sur-titre) ─────────────────────────────────────── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  font-weight: 600;
+  color: var(--color-brown-700);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--color-brown-600);
+}
+.eyebrow--light {
+  color: var(--color-brown-300);
+}
+.eyebrow--light::before {
+  background-color: var(--color-brown-400);
+}
+.eyebrow--center {
+  justify-content: center;
+}
+.eyebrow--center::after {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--color-brown-600);
+}
+.eyebrow--center.eyebrow--light::after {
+  background-color: var(--color-brown-400);
+}
+
+/* ─── Fraunces italique (accent display) ──────────────────────── */
+.italic-display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ─── Script (note manuscrite, carnet de recettes) ────────────── */
+.script-accent {
+  font-family: var(--font-script);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+/* Note griffonnée : légère rotation, comme écrite au crayon sur la marge. */
+.note-script {
+  font-family: var(--font-script);
+  font-weight: 500;
+  line-height: 1.15;
+  display: inline-block;
+  transform: rotate(-2.2deg);
+}
+
+/* ─── Soulignement « coup de pinceau » (SVG ondulé, paprika) ──── */
+.underline-squiggle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q 18 2, 34 6 T 64 5 T 94 6 T 118 4' fill='none' stroke='%23bc5a32' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.42em;
+  padding-bottom: 0.28em;
+}
+
+/* ─── Containers ──────────────────────────────────────────────── */
+.container-soft {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  max-width: 80rem;
+}
+@media (min-width: 1024px) {
+  .container-soft { padding-inline: 2.5rem; }
+}
+.container-narrow {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  max-width: 52rem;
+}
+
+/* ─── Fonds de section ────────────────────────────────────────── */
+.section-noir {
+  background-color: var(--color-noir-950);
+  color: var(--color-cream-100);
+}
+/* Léger dégradé olive pour habiller certaines sections sombres. */
+.section-ocean {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, var(--color-noir-800) 0%, var(--color-noir-950) 70%);
+  color: var(--color-cream-100);
+}
+
+/* Grain très léger (papier kraft) sur les sections sombres — décoratif. */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Cinematic hero : image plein cadre + voile olive pour la lisibilité */
+.hero-cinema {
+  background-color: var(--color-noir-950);
+}
+.hero-cinema__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 115% 100% at 26% 44%, rgb(19 26 15 / 0.80) 0%, rgb(19 26 15 / 0.40) 50%, transparent 86%),
+    linear-gradient(180deg, rgb(19 26 15 / 0.62) 0%, rgb(19 26 15 / 0.46) 44%, rgb(19 26 15 / 0.96) 100%);
+}
+/* Sur grand écran, on allège le voile de gauche pour révéler l'image. */
+@media (min-width: 1024px) {
+  .hero-cinema__overlay {
+    background:
+      radial-gradient(ellipse 82% 92% at 24% 52%, rgb(19 26 15 / 0.84) 0%, rgb(19 26 15 / 0.44) 48%, transparent 82%),
+      linear-gradient(180deg, rgb(19 26 15 / 0.50) 0%, rgb(19 26 15 / 0.36) 46%, rgb(19 26 15 / 0.94) 100%);
+  }
+}
+
+/* ─── Hairlines (filets) ──────────────────────────────────────── */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-brown-500), transparent);
+}
+.hairline-vertical {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--color-brown-500), transparent);
+}
+
+/* ─── Numéros éditoriaux (aplats) ─────────────────────────────── */
+.editorial-num {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-size: clamp(3rem, 7vw, 6rem);
+  color: var(--color-brown-500);
+}
+.editorial-num--ink {
+  color: var(--color-noir-900);
+}
+.section-number {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-brown-400);
+}
+
+/* ─── Indicateur de scroll (hero) : simple filet vertical ─────── */
+.scroll-cue {
+  width: 1px;
+  height: 44px;
+  background-color: rgb(253 251 245 / 0.25);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 40%;
+  background-color: var(--color-brown-400);
+  transform: translateY(-100%);
+  animation: scroll-cue 2.2s var(--ease-in-out-expo) infinite;
+}
+@keyframes scroll-cue {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(260%); }
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(188 90 50 / 0.55) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-brown-600); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brown-500); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* ─── Skeleton (placeholder image) ────────────────────────────── */
+.skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bone);
+  background-image: linear-gradient(
+    100deg,
+    rgb(237 228 208 / 0) 30%,
+    rgb(247 242 231 / 0.7) 50%,
+    rgb(237 228 208 / 0) 70%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.6s linear infinite;
+}
+@keyframes skeleton-sweep {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ─── Entrées (overlays / panneaux) ───────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+/* ─── Barre de progression de scroll, 100 % CSS ──────────────────
+   Pas de JS : `animation-timeline: scroll()` suit la progression. */
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  z-index: 60;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  background-color: var(--color-brown-500);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: scroll-progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes scroll-progress-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ─── Word-rotate (mot tournant), entrée CSS ─────────────────────── */
+@keyframes word-in {
+  from { opacity: 0; filter: blur(8px); transform: translateY(6px); }
+  to   { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+.word-in {
+  animation: word-in 0.5s var(--ease-out-expo) both;
+}
+
+/* ─── Parallaxe d'image, 100 % CSS (scroll-driven) ───────────────── */
+.parallax-frame {
+  position: relative;
+  overflow: hidden;
+}
+.parallax-media {
+  position: absolute;
+  inset: -8% 0;
+  width: 100%;
+  height: 116%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parallax-media {
+      animation: parallax-rise linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@keyframes parallax-rise {
+  from { transform: translateY(6%); }
+  to   { transform: translateY(-6%); }
+}
+
+/* ─── Reveal au scroll, 100 % CSS (scroll-driven) ────────────────
+   Visible PAR DÉFAUT (no-JS, crawlers, navigateurs sans support).
+   Sur les navigateurs récents (Chromium/Safari TP), fade-up au scroll
+   via `animation-timeline: view()`. Désactivé en reduced-motion. */
+.reveal-up { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-up {
+      animation: reveal-up-kf linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+@keyframes reveal-up-kf {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Entrée CSS (hero), fade-up sans dépendance JS (visible même non hydraté) */
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.enter-up {
+  animation: enter-up 0.9s var(--ease-out-expo) both;
+}
+
+/* ─── Liseré miel sur les photos ──────────────────────────────────
+   Fin filet miel inséré à quelques pixels du bord, posé au-dessus
+   de l'image (purement décoratif). Le parent doit être en position
+   relative (conteneur d'image `fill` ou `.parallax-frame`). */
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0.7rem;
+  border: 1px solid rgb(205 159 72 / 0.55);
+  border-radius: calc(var(--radius-lg) - 0.35rem);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── Arche (porte de four, assiette dressée) ─────────────────────
+   Masque d'image en arche : très identitaire pour un lieu culinaire.
+   À poser sur le conteneur relatif de l'image (`fill`). */
+.arch-top {
+  border-start-start-radius: 999px;
+  border-start-end-radius: 999px;
+  border-end-start-radius: var(--radius-lg);
+  border-end-end-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.arch-top.photo-frame::after {
+  border-start-start-radius: 999px;
+  border-start-end-radius: 999px;
+  border-end-start-radius: calc(var(--radius-lg) - 0.35rem);
+  border-end-end-radius: calc(var(--radius-lg) - 0.35rem);
+}
+
+/* ─── Angle qui se déploie au survol d'une « card » ───────────────
+   Deux filets paprika naissent du coin bas-gauche pour dessiner un
+   angle « ⌞ » qui cadre le coin de la carte. Décoratif, désactivé en
+   prefers-reduced-motion (apparition instantanée via le reset global). */
+.card-corner {
+  position: relative;
+}
+.card-corner::before,
+.card-corner::after {
+  content: "";
+  position: absolute;
+  left: -0.85rem;
+  bottom: -0.85rem;
+  background-color: var(--color-brown-500);
+  opacity: 0;
+  pointer-events: none;
+}
+.card-corner::before {
+  height: 1px;
+  width: 0;
+  transition: width 0.45s var(--ease-out-expo), opacity 0.45s var(--ease-out-expo);
+}
+.card-corner::after {
+  width: 1px;
+  height: 0;
+  transition: height 0.45s var(--ease-out-expo), opacity 0.45s var(--ease-out-expo);
+}
+.card-corner:hover::before {
+  width: 1.9rem;
+  opacity: 1;
+}
+.card-corner:hover::after {
+  height: 1.9rem;
+  opacity: 1;
+}
+
+/* ─── Zoom doux de l'image au survol de la carte ──────────────── */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.8s var(--ease-out-quart);
+}
+@media (hover: hover) {
+  .img-zoom:hover img,
+  a:hover .img-zoom img,
+  .group:hover .img-zoom img {
+    transform: scale(1.05);
+  }
+}
+
+/* Ken Burns, très léger zoom/dérive sur l'image hero */
+.ken-burns {
+  animation: ken-burns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes ken-burns {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to   { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+}
+
+/* ─── Vapeur (marque « bol fumant ») ──────────────────────────────
+   Trois volutes qui s'élèvent doucement au-dessus du bol du logo.
+   Chaque volute ondule et s'évapore en boucle, décalée dans le temps.
+   Purement décoratif ; gelé par le reset global en reduced-motion. */
+.steam path {
+  animation: steam-rise 3.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.steam path:nth-child(2) { animation-delay: 1.1s; }
+.steam path:nth-child(3) { animation-delay: 2.2s; }
+@keyframes steam-rise {
+  0%   { opacity: 0; transform: translateY(14%) scaleY(0.82); }
+  35%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-28%) scaleY(1.08); }
+}
+
+/* ─── Graines / points (séparateur d'ornement) ────────────────── */
+.seed-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--color-gold-500);
+}
+
+/* ═══ Hero « jeu de cartes » ═══════════════════════════════════════
+   Le fond (photo du lieu) est fortement flouté pour ne rester qu'une
+   ambiance ; trois cartes-photos sont « distribuées » depuis la droite
+   hors-champ vers une main en éventail, chacune sous son propre angle,
+   et grossissent au survol. 100 % CSS. En prefers-reduced-motion, le
+   reset global fige tout : les cartes apparaissent simplement en place. */
+
+/* Halo miel derrière l'éventail : léger « coup de projecteur ». */
+.hero-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(38% 44% at 70% 47%, rgb(205 159 72 / 0.17), transparent 72%);
+}
+
+/* Conteneur de l'éventail (la « main » de cartes). */
+.card-fan {
+  position: relative;
+  width: clamp(20rem, 35vw, 32rem);
+  aspect-ratio: 1 / 1;
+}
+
+/* Une carte : porte son angle de repos + la distribution depuis la droite.
+   La keyframe ne définit que l'état de départ (hors-champ) → l'animation
+   revient vers ce transform de base. z-index piloté par --z (inline). */
+.deal-card {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 80%;
+  aspect-ratio: 1 / 1;
+  z-index: var(--z, 1);
+  transform-origin: bottom center;
+  transform: translate3d(var(--tx, 0), var(--ty, 0), 0) rotate(var(--rot, 0deg));
+  animation: deal-in 0.9s var(--ease-deal) both;
+  animation-delay: var(--deal-delay, 0s);
+  border-radius: 1.15rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deal-card { will-change: transform; }
+}
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(150%, -6%, 0) rotate(27deg) scale(0.9);
+  }
+}
+
+/* Flottement très doux une fois la carte posée (démarre après la pose). */
+.deal-card__float {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: card-float 7s ease-in-out infinite;
+  animation-delay: var(--float-delay, 2s);
+}
+@keyframes card-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(0, -3%, 0) rotate(0.5deg); }
+}
+
+/* Corps visuel : bordure « carte à jouer » ivoire, ombre portée profonde,
+   et zoom au survol / focus clavier. */
+.deal-card__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  border: 4px solid rgb(253 251 245 / 0.92);
+  box-shadow:
+    0 34px 60px -24px rgb(0 0 0 / 0.62),
+    0 10px 22px -12px rgb(0 0 0 / 0.5);
+  transition:
+    transform 0.55s var(--ease-out-quart),
+    box-shadow 0.55s var(--ease-out-quart),
+    filter 0.55s var(--ease-out-quart);
+}
+.deal-card__inner img {
+  object-fit: cover;
+  transition: transform 0.85s var(--ease-out-quart);
+}
+
+/* Focus clavier : la carte passe devant et grossit (parité avec le survol). */
+.deal-card:focus-visible {
+  z-index: 50;
+  outline: none;
+}
+.deal-card:focus-visible .deal-card__inner {
+  transform: scale(1.07);
+  box-shadow:
+    0 46px 82px -22px rgb(0 0 0 / 0.7),
+    0 14px 28px -10px rgb(0 0 0 / 0.55);
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .deal-card:hover {
+    z-index: 50;
+  }
+  .deal-card:hover .deal-card__inner {
+    transform: scale(1.07) translateY(-1.5%);
+    box-shadow:
+      0 46px 82px -22px rgb(0 0 0 / 0.7),
+      0 14px 28px -10px rgb(0 0 0 / 0.55);
+  }
+  .deal-card:hover .deal-card__inner img {
+    transform: scale(1.08);
+  }
+  /* Les cartes non survolées s'effacent pour laisser la vedette. */
+  .card-fan:hover .deal-card:not(:hover) .deal-card__inner {
+    filter: brightness(0.82) saturate(0.9);
+  }
+}
+
+/* Voile bas + étiquette façon menu (pointillés + prix).
+   Au repos : visible seulement sur la carte du dessus (`.is-front`) — les
+   cartes du dessous restent des photos nettes. Au survol / focus, l'étiquette
+   de la carte concernée se révèle en glissant vers le haut. */
+.deal-card__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to top,
+    rgb(19 26 15 / 0.86) 0%,
+    rgb(19 26 15 / 0.28) 30%,
+    transparent 52%
+  );
+  transition: opacity 0.5s var(--ease-out-quart);
+}
+.deal-card__cap {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 1rem 1.15rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  opacity: 0;
+  transform: translateY(0.7rem);
+  transition:
+    opacity 0.5s var(--ease-out-quart),
+    transform 0.5s var(--ease-out-quart);
+}
+.deal-card.is-front .deal-card__scrim,
+.deal-card:hover .deal-card__scrim,
+.deal-card:focus-visible .deal-card__scrim {
+  opacity: 1;
+}
+.deal-card.is-front .deal-card__cap,
+.deal-card:hover .deal-card__cap,
+.deal-card:focus-visible .deal-card__cap {
+  opacity: 1;
+  transform: none;
+}
+.cap-kicker {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-300);
+}
+.cap-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  color: var(--color-cream-100);
+}
+.cap-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.cap-dots {
+  flex: 1 1 auto;
+  height: 0.5em;
+  border-bottom: 1px dotted rgb(246 239 223 / 0.5);
+  margin-inline: 0.45rem;
+}
+.cap-price {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-gold-300);
+  white-space: nowrap;
+}
